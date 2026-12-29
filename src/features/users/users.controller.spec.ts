@@ -1,5 +1,6 @@
 import { Test, TestingModule } from '@nestjs/testing'
 import { ConfigService } from '@nestjs/config'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { UsersController } from './presenter/http/users.controller'
 import { UsersService } from './application/users.service'
@@ -15,9 +16,9 @@ describe('UsersController', () => {
         {
           provide: UsersService,
           useValue: {
-            findAll: jest.fn(),
-            findOne: jest.fn(),
-            save: jest.fn(),
+            findAll: vi.fn(),
+            findOne: vi.fn(),
+            save: vi.fn(),
           },
         },
         {

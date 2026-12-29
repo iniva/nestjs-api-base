@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { UsersController } from './users.controller'
 import { UsersService } from './users.service'
@@ -15,9 +16,9 @@ describe('UsersController', () => {
         {
           provide: UsersService,
           useValue: {
-            findAll: jest.fn(),
-            findOne: jest.fn(),
-            save: jest.fn(),
+            findAll: vi.fn(),
+            findOne: vi.fn(),
+            save: vi.fn(),
           },
         },
         {
