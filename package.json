@@ -7,7 +7,7 @@
   "author": "Tony DBR <tonyblast@gmail.com>",
   "license": "MIT",
   "engines": {
-    "node": ">=24.9",
+    "node": ">=26",
     "pnpm": ">=10"
   },
   "scripts": {

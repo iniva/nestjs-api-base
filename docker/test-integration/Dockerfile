@@ -1,4 +1,4 @@
-FROM node:24 AS tester
+FROM node:26 AS tester
 
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
