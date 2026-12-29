@@ -1,5 +1,5 @@
 # Builder stage
-FROM node:24 AS builder
+FROM node:26 AS builder
 
 RUN corepack enable
 
@@ -22,7 +22,7 @@ RUN pnpm run build
 RUN pnpm install --prod --ignore-scripts
 
 # Release stage
-FROM node:24-alpine
+FROM node:26-alpine
 ENV NODE_ENV=production
 ENV HOME /app
 WORKDIR /app

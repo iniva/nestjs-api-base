@@ -38,6 +38,8 @@ Shared cross-cutting utilities (guards, `HashManager`, `BadRequestFactory`, `Dat
 The dependency rule (domain ← application ← infrastructure, presenter → application) is enforced automatically by `eslint-plugin-boundaries` on every pull request.
 
 ## Pre-requisites
+- Node.js 26 (pinned in `.nvmrc`; `engines.node` requires `>=26`)
+- pnpm 11 via Corepack
 - Duplicate the `.env.example` file, rename it to `.env` and update the corresponding variables with valid values
 
 ## Running the service locally
