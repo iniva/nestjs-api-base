@@ -29,6 +29,8 @@ updates:
           - "@nestjs/testing"
       linting:
         patterns:
+          - "oxlint"
+          - "@oxlint/*"
           - "eslint"
           - "@eslint/*"
           - "prettier"

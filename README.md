@@ -4,7 +4,7 @@
 API based on [NestJS](https://nestjs.com) <img src="https://docs.nestjs.com/assets/logo-small-gradient.svg" width="80" alt="Nest Logo" />
 
 ## Included
-- [x] **Architecture**: Hexagonal Architecture (Ports & Adapters) + Vertical Slices, with `eslint-plugin-boundaries` enforcing the dependency rule in CI.
+- [x] **Architecture**: Hexagonal Architecture (Ports & Adapters) + Vertical Slices, with `eslint-plugin-boundaries` enforcing the dependency rule in CI alongside oxlint.
 - [x] **Authentication**: Local and JWT strategies.
 - [x] **Database**: Postgres (using Drizzle ORM)
 - Endpoints:
@@ -35,7 +35,7 @@ src/features/{feature}/
 
 Shared cross-cutting utilities (guards, `HashManager`, `BadRequestFactory`, `DatabaseModule`) live in `src/shared/`. Configs live in `src/configs/`.
 
-The dependency rule (domain ← application ← infrastructure, presenter → application) is enforced automatically by `eslint-plugin-boundaries` on every pull request.
+The dependency rule (domain ← application ← infrastructure, presenter → application) is enforced automatically by `eslint-plugin-boundaries` (retained in ESLint; general lint rules run on oxlint) on every pull request.
 
 ## Pre-requisites
 - Node.js 26 (pinned in `.nvmrc`; `engines.node` requires `>=26`)
@@ -69,10 +69,15 @@ bash docker/test-integration/run.sh
 Integration test specs live in `test/integration/features/`, mirroring the `src/features/` structure. Add a new `{feature}.spec.ts` there when adding a new feature.
 
 ## Other Commands
-### Lint (includes architectural boundary checks)
+### Lint & Formatting (includes architectural boundary checks)
 ```sh
-pnpm run test:lint
+pnpm run test:lint          # oxlint + ESLint boundary check
+pnpm run test:lint:fix      # oxlint auto-fix
+pnpm run test:format        # Prettier check
+pnpm run test:format:fix    # Prettier write
 ```
+
+General JS/TS linting uses oxlint (`.oxlintrc.json`). ESLint is retained only for `eslint-plugin-boundaries` (`eslint.config.mjs`), and Prettier remains the formatter.
 
 ### Creating migrations
 > Migrations are SQL files generated from schema changes. After modifying any feature schema file under `src/features/*/infrastructure/persistence/schema/`, run:
