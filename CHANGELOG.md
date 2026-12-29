@@ -1,6 +1,29 @@
 # Changelog
 
 All notable changes to this project will be documented in this file.
+## [1.6.1] - 2026-12-29
+
+### Miscellaneous
+
+- *(deps)* Upgrade NestJS stack to v12 (#320)
+
+- *(v12)* Verify NestJS v12 runtime behavior (#321)
+
+- *(v12)* Align Node.js support floor with test toolchain (#322)
+
+- *(v12)* Move runtime and tooling to Node.js 26 (#323)
+
+- *(v12)* Migrate unit tests to Vitest (V12-F02A) (#324)
+
+- *(v12)* Migrate integration tests to Vitest and remove Jest (V12-F02B) (#325)
+
+- *(v12)* Audit and migrate lint workflow to oxlint (V12-F03A + V12-F03B) (#336)
+
+- *(v12)* Audit lint rules and add oxlint parity config (V12-F03A)
+
+- *(v12)* Migrate lint workflow to oxlint and retain boundary check (V12-F03B)
+
+
 ## [1.6.0] - 2026-07-26
 
 ### Features
