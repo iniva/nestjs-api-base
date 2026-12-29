@@ -10,12 +10,7 @@ import { UsersController } from './presenter/http/users.controller'
 
 @Module({
   imports: [DatabaseModule],
-  providers: [
-    UsersService,
-    UserMapper,
-    HashManager,
-    { provide: UserRepositoryPort, useClass: DrizzleUserRepository },
-  ],
+  providers: [UsersService, UserMapper, HashManager, { provide: UserRepositoryPort, useClass: DrizzleUserRepository }],
   controllers: [UsersController],
   exports: [UsersService],
 })

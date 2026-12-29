@@ -3,7 +3,6 @@ import { registerAs } from '@nestjs/config'
 import { BadRequestFactory } from '@/shared/common/bad-request.factory'
 import { version } from '../../package.json'
 
-
 export default registerAs('app', () => ({
   expressOptions: {
     'case sensitive routing': true,

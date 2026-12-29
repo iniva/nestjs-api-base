@@ -29,7 +29,7 @@ The project follows **Hexagonal Architecture (Ports & Adapters)** organised as *
 
 ### Dependency Rule
 
-The rule is strict and enforced at lint time by `eslint-plugin-boundaries`:
+The rule is strict and enforced at lint time by `eslint-plugin-boundaries` (retained in ESLint while general linting runs on oxlint):
 
 | Zone | May import from |
 |---|---|
@@ -41,6 +41,10 @@ The rule is strict and enforced at lint time by `eslint-plugin-boundaries`:
 | `shared` | `shared`, `configs` |
 
 Violations are caught by `eslint-plugin-boundaries` on every pull request via CI.
+
+### Linting & Formatting
+
+General JavaScript/TypeScript lint rules are configured in `.oxlintrc.json` and run by oxlint. ESLint is retained only for `eslint-plugin-boundaries`, because oxlint has no built-in equivalent for the hexagonal dependency rule. Prettier remains the formatter and is checked separately.
 
 ### Port Injection Style
 
@@ -307,12 +311,14 @@ bash docker/test-integration/run.sh
 ## Lint & Boundary Enforcement
 
 ```bash
-pnpm run test:lint        # ESLint (includes boundary rules)
-pnpm run test:lint:fix    # Auto-fix
-pnpm run test:typecheck   # TypeScript type check (no emit)
+pnpm run test:lint          # oxlint rules + ESLint architectural boundary check
+pnpm run test:lint:fix      # oxlint auto-fix
+pnpm run test:format        # Prettier formatting check
+pnpm run test:format:fix    # Prettier formatting write
+pnpm run test:typecheck     # TypeScript type check (no emit)
 ```
 
-`eslint-plugin-boundaries` enforces the hexagonal dependency rule. Any illegal cross-layer import (e.g. `presenter` importing from `infrastructure`) will fail linting. The `boundaries/dependencies` rule is configured in `eslint.config.mjs`.
+`eslint-plugin-boundaries` enforces the hexagonal dependency rule. Any illegal cross-layer import (e.g. `presenter` importing from `infrastructure`) will fail linting. The `boundaries/dependencies` rule is configured in `eslint.config.mjs`, which is retained solely for that plugin; all other active ESLint rules were migrated to `.oxlintrc.json`.
 
 ---
 
@@ -334,7 +340,8 @@ pnpm run build                # Compile TypeScript → dist/
 pnpm run test:unit            # Unit tests
 pnpm run test:integration     # Integration tests
 pnpm run test:coverage        # Coverage report
-pnpm run test:lint            # ESLint (boundary rules included)
+pnpm run test:lint            # oxlint + architectural boundary rules
+pnpm run test:format          # Prettier formatting check
 pnpm run migrate:generate     # Generate a new Drizzle migration from schema changes
 pnpm run healthcheck          # curl GET /health
 ```
