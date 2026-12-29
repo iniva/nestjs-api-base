@@ -19,7 +19,7 @@ This is a production-ready **NestJS REST API base template** with JWT authentica
 | HTTP security | `helmet` |
 | Containerisation | Docker multi-stage builds; Docker Compose for local dev & integration tests |
 | Package manager | pnpm 11 (via Corepack; `packageManager` field pins the version) |
-| Testing | Jest v29 + ts-jest; Faker.js + Axios for integration tests |
+| Testing | Vitest v5 + V8 coverage; Faker.js + Axios for integration tests |
 
 ---
 
@@ -285,7 +285,7 @@ pnpm run test:coverage
 ```
 
 - Co-located with source files as `*.spec.ts`.
-- Use Jest mocks for dependencies.
+- Use Vitest mocks (`vi`) for dependencies.
 - Domain and application layers have zero infrastructure dependencies — no mocking of Drizzle required.
 
 ### Integration Tests
@@ -299,7 +299,7 @@ bash docker/test-integration/run.sh
 - Located in `test/integration/features/` — one spec file per feature, mirroring `src/features/`.
 - Use Faker.js to generate unique test data per run.
 - Use Axios via `test/integration/helpers/api.ts` (`@Test/helpers/api`) to call the live API.
-- Run with `--runInBand` (sequential).
+- Runs sequentially (`fileParallelism: false` in `vitest.int.config.ts`).
 - When adding a new feature, add a matching `test/integration/features/{feature}.spec.ts`.
 
 ---
