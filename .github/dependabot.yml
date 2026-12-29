@@ -22,13 +22,11 @@ updates:
     groups:
       testing:
         patterns:
-          - "jest"
-          - "@jest/*"
-          - "ts-jest"
+          - "vitest"
+          - "@vitest/*"
           - "@faker-js/faker"
           - "axios"
           - "@nestjs/testing"
-          - "@types/jest"
       linting:
         patterns:
           - "eslint"
